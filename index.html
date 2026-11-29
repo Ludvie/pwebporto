@@ -614,7 +614,7 @@
             <a href="#home" class="hover:text-pink-500 transition">About</a>
             <a href="#projects" class="hover:text-pink-500 transition">Projects</a>
             <a href="#experience" class="hover:text-pink-500 transition">Experience</a>
-            <a href="gallery.html" class="bg-rose-500 text-white px-5 py-2.5 rounded-full hover:bg-rose-600 transition ml-2">Design Gallery ↗</a>
+            <a href="gallery.html" class="bg-rose-500 text-white px-5 py-2.5 rounded-full hover:bg-rose-600 transition ml-2">Design Gallery</a>
             <a href="#contact" class="hover:text-pink-500 transition">Contact</a>
         </div>
     </nav>
@@ -977,8 +977,6 @@
                         <span class="project-tag">Javascript</span>
                         <span class="project-tag">SQL</span>
                     </div>
-                </div>
-            </div>
         </section>
 
         <!-- ─── EXPERIENCE ─────────────────────────────────────────── -->
@@ -1058,6 +1056,33 @@
                     </div>
                 </div>
             </div>
+
+
+<!-- VIEW ALL EXPERIENCES BUTTON -->
+<div class="flex justify-center mt-10 mb-8">
+
+    <a href="experience.html"
+       class="group inline-flex items-center gap-3
+       px-8 py-4 rounded-full
+       bg-[#f43f5e] text-white
+       text-xs font-bold tracking-wider
+       shadow-lg shadow-pink-200
+       hover:bg-[#e11d48]
+       hover:-translate-y-1
+       transition-all duration-300">
+
+        <span>EXPLORE ALL EXPERIENCES</span>
+
+        <span class="text-lg transition-transform
+        group-hover:translate-x-1">
+            
+        </span>
+
+    </a>
+
+</div>
+
+            
         </section>
 
         <!-- ─── VISUAL FEED ─────────────────────────────────────────── -->
@@ -1123,7 +1148,28 @@
                 <p class="flex items-center gap-2">DESIGNED WITH <span class="text-rose-400">🤍</span></p>
             </div>
         </div>
+
+<!-- AKSES PANEL ADMIN -->
+<div class="flex justify-center mt-6 mb-4">
+
+    <a href="admin.html"
+       class="inline-flex items-center gap-2
+              px-4 py-2 rounded-full
+              text-[11px] font-semibold
+              text-gray-400
+              border border-gray-200
+              hover:text-pink-500
+              hover:border-pink-300
+              transition-all duration-300">
+
+        <i class="fa-solid fa-lock"></i>
+        Panel Admin
+
+    </a>
+
+</div>
     </footer>
+    
 
     <!-- ─── SCRIPTS ───────────────────────────────────────────────── -->
     <script>
@@ -1319,5 +1365,8 @@
                 (document.querySelector('.gif-container').style.transform = `perspective(1000px) rotateY(${xPct * 0.4}deg) rotateX(${-yPct * 0.4}deg)`);
         });
     </script>
+<!-- PORTFOLIO EXPERIENCE RENDERER -->
+<script src="js/experience.js"></script>
+<script src="js/projects.js"></script>
 </body>
 </html>

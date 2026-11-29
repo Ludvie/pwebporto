@@ -1,0 +1,2056 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pengalaman & Perjalanan | Ludvie Pradya</title>
+
+    <link rel="icon" href="img/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --pink: #f43f5e;
+            --pink-dark: #be123c;
+            --pink-light: #fff1f5;
+            --border: #f0e1e7;
+            --dark: #222222;
+            --muted: #777777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: var(--dark);
+            font-family: Inter, sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #fb7185;
+            outline-offset: 4px;
+        }
+
+        /* ==============================
+           NAVIGASI
+        ============================== */
+
+        .navigation {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 50;
+            padding: 19px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #fffffff0;
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand span {
+            color: var(--pink);
+        }
+
+        .navigation-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .navigation-links a {
+            font-size: 12px;
+            font-weight: 700;
+            color: #777;
+            transition: .25s;
+        }
+
+        .navigation-links a:hover,
+        .navigation-links a.active {
+            color: var(--pink-dark);
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 140px 6% 90px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--pink-dark);
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(40px, 7vw, 90px);
+            line-height: 1.06;
+            letter-spacing: -.045em;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--pink);
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .statistics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin: 35px 0 55px;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 42px;
+            color: var(--pink);
+        }
+
+        .stat span {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==============================
+           PENCARIAN DAN FILTER
+        ============================== */
+
+        .search-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: #fffafb;
+            border-radius: 16px;
+            padding: 17px 20px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--pink);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 17px;
+        }
+
+        .filter-button {
+            background: white;
+            border: 1px solid var(--border);
+            color: #666;
+            padding: 11px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .filter-button.active,
+        .filter-button:hover {
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+            color: white;
+        }
+
+        .result-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .result-toolbar p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .reset-button {
+            background: none;
+            border: none;
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           DAFTAR PENGALAMAN
+        ============================== */
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .experience-card {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr) minmax(0, 1fr);
+            border: 1px solid var(--border);
+            border-radius: 27px;
+            background: white;
+            overflow: hidden;
+            transition: box-shadow .3s;
+            animation: appear .5s ease both;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 15px 45px #e11d480b;
+        }
+
+        .experience-card.no-documentation {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .experience-content {
+            padding: clamp(22px, 4vw, 40px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .category {
+            color: var(--pink-dark);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            line-height: 1.7;
+        }
+
+        .experience-title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(25px, 4vw, 39px);
+            line-height: 1.2;
+            margin: 15px 0 10px;
+        }
+
+        .experience-role {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--pink-dark);
+            margin: 0 0 7px;
+        }
+
+        .experience-organization {
+            font-family: "Playfair Display", serif;
+            font-size: 16px;
+            font-style: italic;
+            color: #777;
+            margin: 0 0 12px;
+        }
+
+        .experience-period {
+            font-size: 11px;
+            color: #777;
+            font-weight: 700;
+        }
+
+        .experience-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.9;
+            margin: 18px 0;
+            white-space: pre-line;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .skill {
+            padding: 7px 11px;
+            border-radius: 30px;
+            background: var(--pink-light);
+            color: #9f1239;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .experience-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .experience-link {
+            display: inline-block;
+            background: var(--pink-dark);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           DOKUMENTASI
+        ============================== */
+
+        .media {
+            background: #fff5f7;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .media-preview {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 0;
+            border: none;
+            border-radius: 17px;
+            background: #fce7ef;
+            color: #9f1239;
+        }
+
+        .media-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            min-height: 0;
+            transition: transform .3s;
+        }
+
+        .media-preview:hover img {
+            transform: scale(1.025);
+        }
+
+        .media-placeholder {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .media-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 13px 0 7px;
+        }
+
+        .media-button {
+            display: grid;
+            place-items: center;
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border: 1px solid #f2d2dc;
+            border-radius: 50%;
+            background: white;
+            color: var(--pink-dark);
+            font-size: 17px;
+            transition: .25s;
+        }
+
+        .media-button:hover {
+            background: var(--pink-dark);
+            color: white;
+        }
+
+        .media-counter {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9f1239;
+        }
+
+        .media-caption {
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+            line-height: 1.7;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .media-hint {
+            text-align: center;
+            font-size: 10px;
+            color: #9f1239;
+            margin: 5px 0;
+        }
+
+        /* ==============================
+           LIGHTBOX / PRATINJAU
+        ============================== */
+
+        .lightbox {
+            width: min(1000px, 95vw);
+            max-height: 94vh;
+            padding: 20px;
+            border: none;
+            border-radius: 22px;
+            background: #151515;
+            color: white;
+            overflow: auto;
+        }
+
+        .lightbox::backdrop {
+            background: #000000db;
+            backdrop-filter: blur(7px);
+        }
+
+        .lightbox-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .lightbox-toolbar button {
+            background: #ffffff18;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .lightbox-stage {
+            display: grid;
+            place-items: center;
+            min-height: 200px;
+        }
+
+        .lightbox-stage img {
+            display: block;
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .lightbox-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .lightbox-navigation button {
+            background: #ffffff15;
+            border: 1px solid #ffffff20;
+            color: white;
+            border-radius: 30px;
+            padding: 10px 17px;
+            font-size: 12px;
+        }
+
+        /* ==============================
+           STATUS DAN FOOTER
+        ============================== */
+
+        .empty {
+            text-align: center;
+            background: #fff8fa;
+            border: 1px dashed #f1cbd7;
+            padding: 50px 20px;
+            border-radius: 20px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .empty button {
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            background: #fff5f7;
+            padding: 45px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        footer h2 {
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            font-size: 25px;
+        }
+
+        footer p {
+            color: #777;
+            font-size: 11px;
+        }
+
+        footer a {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--pink-dark);
+            font-weight: 700;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 760px) {
+
+            .container {
+                padding: 110px 5% 65px;
+            }
+
+            .experience-card {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .experience-content {
+                padding: 25px;
+            }
+
+            .navigation {
+                padding: 16px 5%;
+            }
+
+            .navigation-links {
+                gap: 12px;
+            }
+
+            .navigation-links a {
+                font-size: 10px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .statistics {
+                gap: 25px;
+            }
+
+            .stat strong {
+                font-size: 32px;
+            }
+
+            .media {
+                padding: 12px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+
+    <nav class="navigation">
+
+        <a href="index.html" class="brand">
+            LPPS<span>.</span>
+        </a>
+
+        <div class="navigation-links">
+
+            <a href="index.html">Beranda</a>
+
+            <a href="experience.html"
+               class="active"
+               aria-current="page">
+                Pengalaman
+            </a>
+
+            <a href="gallery.html">Galeri</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- KONTEN UTAMA -->
+
+    <main class="container">
+
+        <header class="hero">
+
+            <p class="eyebrow">
+                Jejak Perjalanan Saya
+            </p>
+
+            <h1>
+                Pengalaman &amp;<br>
+                <span>Perjalanan.</span>
+            </h1>
+
+            <p class="hero-description">
+                Sebuah perjalanan dalam mengeksplorasi
+                teknologi, kreativitas, kepemimpinan,
+                riset, dan pendidikan melalui berbagai
+                pengalaman serta karya yang bermakna.
+            </p>
+
+
+            <!-- STATISTIK OTOMATIS -->
+
+            <div class="statistics">
+
+                <div class="stat">
+                    <strong id="total-experiences">—</strong>
+                    <span>Pengalaman</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="total-categories">04</strong>
+                    <span>Kategori Utama</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="total-documentation">—</strong>
+                    <span>Dokumentasi</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PENCARIAN DAN FILTER -->
+
+        <section>
+
+            <p class="eyebrow">
+                Jelajahi Pengalaman
+            </p>
+
+            <input
+                type="search"
+                id="search"
+                class="search-input"
+                placeholder="Cari pengalaman, organisasi, atau keahlian..."
+                aria-label="Cari pengalaman"
+            >
+
+            <div id="filters" class="filters"></div>
+
+
+            <div class="result-toolbar">
+
+                <p id="result-count" aria-live="polite">
+                    Memuat pengalaman...
+                </p>
+
+                <button
+                    id="reset-button"
+                    type="button"
+                    class="reset-button">
+
+                    Atur Ulang ↺
+
+                </button>
+
+            </div>
+
+
+            <!-- DATA DARI SUPABASE -->
+
+            <div id="experience-list"
+                 class="experience-list">
+
+                <div class="empty">
+                    Sedang mengambil pengalaman dari database...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PRATINJAU DOKUMENTASI -->
+
+    <dialog
+        id="lightbox"
+        class="lightbox"
+        aria-label="Pratinjau dokumentasi">
+
+        <div class="lightbox-toolbar">
+
+            <span id="lightbox-counter"></span>
+
+            <button
+                id="lightbox-close"
+                type="button">
+
+                Tutup ✕
+
+            </button>
+
+        </div>
+
+        <div id="lightbox-stage"
+             class="lightbox-stage">
+        </div>
+
+        <p id="lightbox-caption"
+           class="lightbox-caption">
+        </p>
+
+        <div class="lightbox-navigation">
+
+            <button id="lightbox-prev" type="button">
+                ← Sebelumnya
+            </button>
+
+            <button id="lightbox-next" type="button">
+                Berikutnya →
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>
+            Terus Belajar, Berkarya, dan Bertumbuh.
+        </h2>
+
+        <p>
+            LUDVIE PRADYA P.S. © 2026
+        </p>
+
+        <a href="index.html">
+            ← Kembali ke Beranda
+        </a>
+
+    </footer>
+
+
+    <!-- SISTEM PENGALAMAN SUPABASE -->
+
+    <script type="module">
+
+        const $ = id => document.getElementById(id);
+
+        let supabase;
+
+        let bucket;
+
+        let experiences = [];
+
+        let activeCategory = "all";
+
+        let searchQuery = "";
+
+
+        let categories = {
+
+            leadership:
+                "Kepemimpinan, Organisasi & Manajemen",
+
+            design:
+                "Riset UX, Produk & Desain Visual",
+
+            technology:
+                "Data, Teknologi & Pengembangan Perangkat Lunak",
+
+            teaching:
+                "Pengajaran & Pemberdayaan Masyarakat"
+
+        };
+
+
+        // =====================================
+        // HELPER PEMBUAT ELEMEN
+        // =====================================
+
+        function element(tag, className, text) {
+
+            const node = document.createElement(tag);
+
+            if (className) {
+                node.className = className;
+            }
+
+            if (text !== undefined && text !== null) {
+                node.textContent = text;
+            }
+
+            return node;
+
+        }
+
+
+        function button(text, className, action) {
+
+            const node = element(
+                "button",
+                className,
+                text
+            );
+
+            node.type = "button";
+
+            node.addEventListener("click", action);
+
+            return node;
+
+        }
+
+
+        function isPDF(path) {
+
+            return /\.pdf$/i.test(path);
+
+        }
+
+
+        // =====================================
+        // MENGURUTKAN DOKUMENTASI
+        // =====================================
+
+        function getDocumentation(item) {
+
+            return [
+                ...(item.experience_documentation || [])
+            ].sort((a, b) => {
+
+                return Number(b.is_cover) -
+                    Number(a.is_cover) ||
+
+                    a.sort_order - b.sort_order;
+
+            });
+
+        }
+
+
+        // =====================================
+        // TAUTAN AMAN SUPABASE STORAGE
+        // =====================================
+
+        async function getSignedURL(path) {
+
+            const { data, error } = await supabase
+                .storage
+                .from(bucket)
+                .createSignedUrl(path, 600);
+
+            if (error) {
+                throw error;
+            }
+
+            if (!data?.signedUrl) {
+
+                throw new Error(
+                    "Tautan dokumentasi tidak tersedia."
+                );
+
+            }
+
+            return data.signedUrl;
+
+        }
+
+
+        // =====================================
+        // LIGHTBOX
+        // =====================================
+
+        let lightboxDocs = [];
+
+        let lightboxIndex = 0;
+
+        let lightboxRequest = 0;
+
+
+        async function renderLightbox() {
+
+            if (!lightboxDocs.length) return;
+
+            const request = ++lightboxRequest;
+
+            const doc = lightboxDocs[lightboxIndex];
+
+            const stage = $("lightbox-stage");
+
+            stage.replaceChildren(
+                element(
+                    "p",
+                    "",
+                    "Memuat dokumentasi..."
+                )
+            );
+
+
+            $("lightbox-counter").textContent =
+
+                `${lightboxIndex + 1} / ${lightboxDocs.length}`;
+
+
+            $("lightbox-caption").textContent =
+
+                [doc.title, doc.description]
+                    .filter(Boolean)
+                    .join(" — ");
+
+
+            $("lightbox-prev").hidden =
+                lightboxDocs.length <= 1;
+
+            $("lightbox-next").hidden =
+                lightboxDocs.length <= 1;
+
+
+            try {
+
+                const url = await getSignedURL(
+                    doc.storage_path
+                );
+
+                if (request !== lightboxRequest) {
+                    return;
+                }
+
+                stage.replaceChildren();
+
+
+                if (isPDF(doc.storage_path)) {
+
+                    const link = element(
+                        "a",
+                        "experience-link",
+                        "Buka Dokumen PDF ↗"
+                    );
+
+                    link.href = url;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    stage.appendChild(link);
+
+                } else {
+
+                    const img = element("img");
+
+                    img.src = url;
+
+                    img.alt =
+                        doc.alt_text ||
+                        doc.title ||
+                        "Dokumentasi pengalaman";
+
+
+                    img.addEventListener("error", () => {
+
+                        if (request === lightboxRequest) {
+
+                            stage.replaceChildren(
+                                element(
+                                    "p",
+                                    "",
+                                    "Gambar tidak dapat dimuat."
+                                )
+                            );
+
+                        }
+
+                    }, { once: true });
+
+
+                    stage.appendChild(img);
+
+                }
+
+            } catch (error) {
+
+                if (request !== lightboxRequest) {
+                    return;
+                }
+
+                stage.replaceChildren(
+                    element(
+                        "p",
+                        "",
+                        "Dokumentasi tidak dapat dimuat."
+                    )
+                );
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        function openLightbox(docs, index) {
+
+            lightboxDocs = docs;
+
+            lightboxIndex = index;
+
+            if (!$("lightbox").open) {
+
+                $("lightbox").showModal();
+
+            }
+
+            renderLightbox();
+
+        }
+
+
+        function moveLightbox(direction) {
+
+            if (!lightboxDocs.length) return;
+
+            lightboxIndex = (
+
+                lightboxIndex +
+                direction +
+                lightboxDocs.length
+
+            ) % lightboxDocs.length;
+
+            renderLightbox();
+
+        }
+
+
+        $("lightbox-close").addEventListener(
+            "click",
+            () => $("lightbox").close()
+        );
+
+
+        $("lightbox-prev").addEventListener(
+            "click",
+            () => moveLightbox(-1)
+        );
+
+
+        $("lightbox-next").addEventListener(
+            "click",
+            () => moveLightbox(1)
+        );
+
+
+        $("lightbox").addEventListener(
+            "close",
+            () => {
+
+                lightboxRequest++;
+
+                $("lightbox-stage").replaceChildren();
+
+            }
+        );
+
+
+        $("lightbox").addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "ArrowLeft") {
+
+                    event.preventDefault();
+
+                    moveLightbox(-1);
+
+                }
+
+                if (event.key === "ArrowRight") {
+
+                    event.preventDefault();
+
+                    moveLightbox(1);
+
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // GALERI DI DALAM KARTU
+        // =====================================
+
+        function createGallery(docs) {
+
+            const wrapper = element(
+                "div",
+                "media"
+            );
+
+            let currentIndex = 0;
+
+            let requestId = 0;
+
+
+            const preview = button(
+                "",
+                "media-preview",
+                () => openLightbox(docs, currentIndex)
+            );
+
+
+            preview.setAttribute(
+                "aria-label",
+                "Perbesar dokumentasi"
+            );
+
+
+            const controls = element(
+                "div",
+                "media-controls"
+            );
+
+
+            const counter = element(
+                "span",
+                "media-counter"
+            );
+
+
+            counter.setAttribute(
+                "aria-live",
+                "polite"
+            );
+
+
+            const caption = element(
+                "p",
+                "media-caption"
+            );
+
+
+            const hint = element(
+                "p",
+                "media-hint",
+                "Klik dokumentasi untuk memperbesar"
+            );
+
+
+            const previous = button(
+                "←",
+                "media-button",
+                () => move(-1)
+            );
+
+
+            previous.setAttribute(
+                "aria-label",
+                "Dokumentasi sebelumnya"
+            );
+
+
+            const next = button(
+                "→",
+                "media-button",
+                () => move(1)
+            );
+
+
+            next.setAttribute(
+                "aria-label",
+                "Dokumentasi berikutnya"
+            );
+
+
+            controls.append(
+                previous,
+                counter,
+                next
+            );
+
+
+            if (docs.length === 1) {
+
+                previous.style.visibility = "hidden";
+
+                next.style.visibility = "hidden";
+
+            }
+
+
+            async function renderMedia() {
+
+                const request = ++requestId;
+
+                const doc = docs[currentIndex];
+
+
+                counter.textContent =
+
+                    `${currentIndex + 1} / ${docs.length} Dokumentasi`;
+
+
+                caption.textContent =
+
+                    doc.title || "Dokumentasi pengalaman";
+
+
+                preview.replaceChildren(
+                    element(
+                        "span",
+                        "media-placeholder",
+                        "Memuat dokumentasi..."
+                    )
+                );
+
+
+                if (isPDF(doc.storage_path)) {
+
+                    preview.replaceChildren(
+                        element(
+                            "span",
+                            "media-placeholder",
+                            "DOKUMEN PDF ↗"
+                        )
+                    );
+
+                    hint.textContent =
+                        "Klik untuk membuka dokumen PDF";
+
+                    return;
+
+                }
+
+
+                hint.textContent =
+                    "Klik gambar untuk memperbesar";
+
+
+                try {
+
+                    const url = await getSignedURL(
+                        doc.storage_path
+                    );
+
+                    if (request !== requestId) {
+                        return;
+                    }
+
+                    const img = element("img");
+
+                    img.src = url;
+
+                    img.alt =
+                        doc.alt_text ||
+                        doc.title ||
+                        "Dokumentasi pengalaman";
+
+                    img.loading = "lazy";
+
+                    img.decoding = "async";
+
+
+                    img.addEventListener("error", () => {
+
+                        if (request === requestId) {
+
+                            preview.replaceChildren(
+                                element(
+                                    "span",
+                                    "media-placeholder",
+                                    "Pratinjau tidak tersedia. Klik untuk mencoba kembali."
+                                )
+                            );
+
+                        }
+
+                    }, { once: true });
+
+
+                    preview.replaceChildren(img);
+
+
+                } catch (error) {
+
+                    if (request !== requestId) {
+                        return;
+                    }
+
+                    preview.replaceChildren(
+                        element(
+                            "span",
+                            "media-placeholder",
+                            "Dokumentasi tidak dapat dimuat."
+                        )
+                    );
+
+                    console.error(error);
+
+                }
+
+            }
+
+
+            function move(direction) {
+
+                currentIndex = (
+
+                    currentIndex +
+                    direction +
+                    docs.length
+
+                ) % docs.length;
+
+                renderMedia();
+
+            }
+
+
+            // Mendukung geser gambar pada HP.
+
+            let touchStart = null;
+
+
+            preview.addEventListener(
+                "touchstart",
+                event => {
+
+                    touchStart =
+                        event.changedTouches[0].clientX;
+
+                },
+                { passive: true }
+            );
+
+
+            preview.addEventListener(
+                "touchend",
+                event => {
+
+                    if (touchStart === null) return;
+
+                    const delta =
+
+                        event.changedTouches[0].clientX -
+                        touchStart;
+
+                    if (
+                        docs.length > 1 &&
+                        Math.abs(delta) > 60
+                    ) {
+
+                        if (event.cancelable) {
+                            event.preventDefault();
+                        }
+
+                        move(delta < 0 ? 1 : -1);
+
+                    }
+
+                    touchStart = null;
+
+                },
+                { passive: false }
+            );
+
+
+            wrapper.append(
+                preview,
+                controls,
+                caption,
+                hint
+            );
+
+
+            // Dokumentasi baru dimuat ketika
+            // mendekati area layar pengunjung.
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(
+                    entries => {
+
+                        if (
+                            entries.some(
+                                entry => entry.isIntersecting
+                            )
+                        ) {
+
+                            observer.disconnect();
+
+                            renderMedia();
+
+                        }
+
+                    },
+                    { rootMargin: "250px" }
+                );
+
+                observer.observe(wrapper);
+
+            } else {
+
+                renderMedia();
+
+            }
+
+
+            return wrapper;
+
+        }
+
+
+        // =====================================
+        // MEMBUAT KARTU PENGALAMAN
+        // =====================================
+
+        function createExperienceCard(item) {
+
+            const card = element(
+                "article",
+                "experience-card"
+            );
+
+
+            const docs = getDocumentation(item);
+
+
+            // Tampilkan dokumentasi jika tersedia.
+
+            if (docs.length) {
+
+                card.appendChild(
+                    createGallery(docs)
+                );
+
+            } else {
+
+                card.classList.add(
+                    "no-documentation"
+                );
+
+            }
+
+
+            // Informasi pengalaman.
+
+            const content = element(
+                "div",
+                "experience-content"
+            );
+
+
+            content.append(
+
+                element(
+                    "p",
+                    "category",
+                    categories[item.category] ||
+                    "Pengalaman"
+                ),
+
+                element(
+                    "h2",
+                    "experience-title",
+                    item.title
+                )
+
+            );
+
+
+            if (item.role) {
+
+                content.appendChild(
+                    element(
+                        "p",
+                        "experience-role",
+                        item.role
+                    )
+                );
+
+            }
+
+
+            if (item.organization) {
+
+                content.appendChild(
+                    element(
+                        "p",
+                        "experience-organization",
+                        item.organization
+                    )
+                );
+
+            }
+
+
+            if (item.period) {
+
+                content.appendChild(
+                    element(
+                        "span",
+                        "experience-period",
+                        item.period
+                    )
+                );
+
+            }
+
+
+            if (item.description) {
+
+                content.appendChild(
+                    element(
+                        "p",
+                        "experience-description",
+                        item.description
+                    )
+                );
+
+            }
+
+
+            // Keahlian.
+
+            const skills = element(
+                "div",
+                "skills"
+            );
+
+
+            (item.skills || []).forEach(skill => {
+
+                skills.appendChild(
+                    element(
+                        "span",
+                        "skill",
+                        skill
+                    )
+                );
+
+            });
+
+
+            if (skills.childElementCount) {
+
+                content.appendChild(skills);
+
+            }
+
+
+            // Tautan GitHub, Figma atau website.
+
+            const links = element(
+                "div",
+                "experience-links"
+            );
+
+
+            (item.links || []).forEach(itemLink => {
+
+                try {
+
+                    const url = new URL(itemLink.url);
+
+                    if (![
+                        "https:",
+                        "http:"
+                    ].includes(url.protocol)) {
+
+                        return;
+
+                    }
+
+
+                    const link = element(
+                        "a",
+                        "experience-link",
+                        (itemLink.label || "Lihat Proyek") + " ↗"
+                    );
+
+
+                    link.href = url.href;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    links.appendChild(link);
+
+                } catch {
+
+                    // Abaikan tautan yang tidak valid.
+
+                }
+
+            });
+
+
+            if (links.childElementCount) {
+
+                content.appendChild(links);
+
+            }
+
+
+            card.appendChild(content);
+
+            return card;
+
+        }
+
+
+        // =====================================
+        // FILTER KATEGORI
+        // =====================================
+
+        function renderFilters() {
+
+            const filters = $("filters");
+
+            filters.replaceChildren();
+
+
+            const options = {
+
+                all: "Semua Pengalaman",
+
+                ...categories
+
+            };
+
+
+            Object.entries(options).forEach(
+                ([value, label]) => {
+
+                    const filterButton = button(
+
+                        label,
+
+                        "filter-button",
+
+                        () => {
+
+                            activeCategory = value;
+
+                            renderFilters();
+
+                            renderExperiences();
+
+                            [...filters.children]
+                                .find(
+                                    node =>
+                                    node.dataset.category === value
+                                )
+                                ?.focus();
+
+                        }
+
+                    );
+
+
+                    filterButton.dataset.category = value;
+
+
+                    filterButton.classList.toggle(
+                        "active",
+                        activeCategory === value
+                    );
+
+
+                    filterButton.setAttribute(
+                        "aria-pressed",
+                        String(activeCategory === value)
+                    );
+
+
+                    filters.appendChild(filterButton);
+
+                }
+            );
+
+        }
+
+
+        // =====================================
+        // MENAMPILKAN PENGALAMAN
+        // =====================================
+
+        function renderExperiences() {
+
+            const list = $("experience-list");
+
+            list.replaceChildren();
+
+
+            const filtered = experiences.filter(item => {
+
+                const categoryMatch =
+
+                    activeCategory === "all" ||
+
+                    item.category === activeCategory;
+
+
+                const searchable = [
+
+                    item.title,
+
+                    item.role,
+
+                    item.organization,
+
+                    item.description,
+
+                    item.period,
+
+                    categories[item.category],
+
+                    ...(item.skills || [])
+
+                ].join(" ").toLowerCase();
+
+
+                return categoryMatch &&
+                    searchable.includes(searchQuery);
+
+            });
+
+
+            $("result-count").textContent =
+
+                `${filtered.length} dari ${experiences.length} pengalaman`;
+
+
+            if (!filtered.length) {
+
+                list.appendChild(
+                    element(
+                        "div",
+                        "empty",
+                        "Tidak ada pengalaman yang ditemukan."
+                    )
+                );
+
+                return;
+
+            }
+
+
+            const fragment =
+                document.createDocumentFragment();
+
+
+            filtered.forEach(item => {
+
+                fragment.appendChild(
+                    createExperienceCard(item)
+                );
+
+            });
+
+
+            list.appendChild(fragment);
+
+        }
+
+
+        // =====================================
+        // PENCARIAN
+        // =====================================
+
+        let searchTimer;
+
+
+        $("search").addEventListener(
+            "input",
+            event => {
+
+                searchQuery = event.target.value
+
+                    .trim()
+
+                    .toLowerCase();
+
+
+                clearTimeout(searchTimer);
+
+                searchTimer = setTimeout(
+                    renderExperiences,
+                    250
+                );
+
+            }
+        );
+
+
+        // Reset filter.
+
+        $("reset-button").addEventListener(
+            "click",
+            () => {
+
+                clearTimeout(searchTimer);
+
+                activeCategory = "all";
+
+                searchQuery = "";
+
+                $("search").value = "";
+
+                renderFilters();
+
+                renderExperiences();
+
+            }
+        );
+
+
+        // =====================================
+        // MENGAMBIL DATA SUPABASE
+        // =====================================
+
+        async function loadExperiences() {
+
+            const { data, error } = await supabase
+
+                .from("experiences")
+
+                .select(`
+                    *,
+                    experience_documentation (
+                        *
+                    )
+                `)
+
+                .eq("is_published", true)
+
+                .order("sort_order", {
+                    ascending: true
+                })
+
+                .order("created_at", {
+                    ascending: false
+                });
+
+
+            if (error) {
+
+                throw error;
+
+            }
+
+
+            experiences = data || [];
+
+
+            // Statistik pengalaman.
+
+            $("total-experiences").textContent =
+
+                String(experiences.length)
+                    .padStart(2, "0");
+
+
+            $("total-categories").textContent =
+
+                String(Object.keys(categories).length)
+                    .padStart(2, "0");
+
+
+            const totalDocs = experiences.reduce(
+
+                (total, item) =>
+
+                    total +
+                    (item.experience_documentation || []).length,
+
+                0
+
+            );
+
+
+            $("total-documentation").textContent =
+
+                String(totalDocs).padStart(2, "0");
+
+
+            renderFilters();
+
+            renderExperiences();
+
+        }
+
+
+        // =====================================
+        // INISIALISASI
+        // =====================================
+
+        async function initialize() {
+
+            try {
+
+                const config = await import(
+                    "./js/supabase-config.js"
+                );
+
+
+                supabase = config.supabase;
+
+                bucket = config.STORAGE_BUCKET;
+
+                categories = config.CATEGORIES;
+
+
+                await loadExperiences();
+
+
+            } catch (error) {
+
+                $("result-count").textContent =
+                    "Gagal memuat pengalaman.";
+
+
+                const errorBox = element(
+                    "div",
+                    "empty"
+                );
+
+
+                errorBox.append(
+
+                    element(
+                        "p",
+                        "",
+                        "Terjadi kendala saat memuat pengalaman."
+                    ),
+
+                    element(
+                        "p",
+                        "",
+                        error.message
+                    ),
+
+                    button(
+                        "Coba Lagi",
+                        "filter-button",
+                        initialize
+                    )
+
+                );
+
+
+                $("experience-list")
+                    .replaceChildren(errorBox);
+
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        initialize();
+
+    </script>
+
+</body>
+</html>

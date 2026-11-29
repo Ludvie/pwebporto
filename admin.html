@@ -1,0 +1,2552 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Admin | Portofolio Ludvie</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --pink: #f43f5e;
+            --pink-dark: #e11d48;
+            --pink-light: #fff1f5;
+            --border: #f0e1e7;
+            --text: #252525;
+            --muted: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #fff8fa;
+            color: var(--text);
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h1, h2 {
+            font-family: "Playfair Display", serif;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+        }
+
+        a {
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            font-size: 13px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px #f43f5e10;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--pink);
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--pink);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .button:hover:not(:disabled) {
+            background: var(--pink-dark);
+        }
+
+        .button.secondary {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .button.danger {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .button.small {
+            padding: 8px 12px;
+            font-size: 11px;
+        }
+
+        .button.full {
+            width: 100%;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 25px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        /* LOGIN */
+
+        .login-wrapper {
+            min-height: 90vh;
+            display: grid;
+            place-items: center;
+            padding: 25px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: white;
+            border-radius: 28px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 70px #e11d4808;
+        }
+
+        .login-brand {
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .login-card h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        /* NAVIGASI */
+
+        .navigation {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            max-width: 1450px;
+            margin: auto;
+            padding: 40px 5%;
+        }
+
+        .dashboard-header h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 10px;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 36px;
+            color: var(--pink);
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) minmax(0, 1.7fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        /* DAFTAR PENGALAMAN */
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 780px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .experience-item {
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: white;
+            color: var(--text);
+        }
+
+        .experience-item:hover,
+        .experience-item.active {
+            border-color: var(--pink);
+            background: var(--pink-light);
+        }
+
+        .experience-item h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .experience-item p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 9px;
+            margin: 3px 4px 0 0;
+            border-radius: 30px;
+            background: #f3f4f6;
+            color: #666;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .tag.published {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .tag.featured {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        /* FORMULIR */
+
+        .checkbox-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;
+            background: #fff5f7;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-row label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .upload-area {
+            border: 2px dashed #f4c5d2;
+            background: #fff8fa;
+            padding: 23px;
+            border-radius: 17px;
+            margin-top: 25px;
+        }
+
+        .upload-area h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .upload-area input {
+            background: white;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        /* DOKUMENTASI */
+
+        .documentation-section {
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            padding-top: 25px;
+        }
+
+        .documentation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .documentation-card {
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            min-width: 0;
+        }
+
+        .documentation-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background: #fff5f7;
+            display: block;
+        }
+
+        .document-placeholder {
+            display: grid;
+            place-items: center;
+            height: 160px;
+            background: #fff5f7;
+            color: var(--pink);
+            font-weight: 800;
+        }
+
+        .documentation-content {
+            padding: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .documentation-content p {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .documentation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        /* NOTIFIKASI */
+
+        .status {
+            max-width: 1350px;
+            margin: 15px auto;
+            padding: 15px 20px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .empty {
+            padding: 25px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width: 950px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-list {
+                max-height: 380px;
+            }
+
+            .statistics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 550px) {
+            .form-grid,
+            .documentation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .dashboard {
+                padding: 25px 4%;
+            }
+
+            .stat {
+                padding: 18px;
+            }
+
+            .stat strong {
+                font-size: 30px;
+            }
+
+            .status {
+                margin: 15px 4%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NOTIFIKASI -->
+
+    <div id="status"
+         class="status"
+         role="status"
+         aria-live="polite">
+
+        Memeriksa koneksi Supabase...
+
+    </div>
+
+
+    <!-- HALAMAN LOGIN -->
+
+    <section id="login-view" class="login-wrapper">
+
+        <div class="login-card">
+
+            <p class="login-brand">PORTOFOLIO CMS</p>
+
+            <h1>Selamat Datang.</h1>
+
+            <p class="muted">
+                Masuk untuk mengelola pengalaman dan
+                dokumentasi portofolio.
+            </p>
+
+            <form id="login-form">
+
+                <fieldset id="login-fields" disabled>
+
+                    <div class="field">
+
+                        <label for="email">
+                            Email Admin
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="Masukkan email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="password">
+                            Kata Sandi
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Masukkan kata sandi"
+                            required
+                        >
+
+                    </div>
+
+                    <button class="button full" type="submit">
+                        Masuk ke Panel Admin
+                    </button>
+
+                </fieldset>
+
+            </form>
+
+            <p style="text-align:center;margin:25px 0 0">
+
+                <a href="index.html" class="muted">
+                    ← Kembali ke Portofolio
+                </a>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD ADMIN -->
+
+    <section id="admin-view" hidden>
+
+        <nav class="navigation">
+
+            <div class="brand">
+                LPPS<span style="color:#f43f5e">.</span>
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="index.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button secondary">
+
+                    Lihat Website
+
+                </a>
+
+                <button
+                    id="logout-button"
+                    type="button"
+                    class="button danger">
+
+                    Keluar
+
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <main class="dashboard">
+
+            <header class="dashboard-header">
+
+                <h1>Panel Admin.</h1>
+
+                <p class="muted">
+                    Kelola pengalaman, proyek, dan
+                    dokumentasi dalam satu tempat.
+                </p>
+
+                <p id="admin-email" class="muted"></p>
+
+            </header>
+
+
+            <!-- STATISTIK -->
+
+            <div class="statistics">
+
+                <div class="stat">
+
+                    <strong id="stat-total">0</strong>
+
+                    <span>Total Pengalaman</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong id="stat-published">0</strong>
+
+                    <span>Dipublikasikan</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong id="stat-featured">0</strong>
+
+                    <span>Pengalaman Unggulan</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong id="stat-docs">0</strong>
+
+                    <span>Dokumentasi</span>
+
+                </div>
+
+            </div>
+
+
+            <fieldset id="workspace-fields">
+
+                <div class="workspace">
+
+
+                    <!-- DAFTAR PENGALAMAN -->
+
+                    <aside class="panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Pengalaman</h2>
+
+                            <button
+                                id="new-button"
+                                class="button small"
+                                type="button">
+
+                                + Tambah Baru
+
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="search"
+                            id="search"
+                            placeholder="Cari pengalaman..."
+                            aria-label="Cari pengalaman"
+                        >
+
+                        <div
+                            id="experience-list"
+                            class="experience-list">
+                        </div>
+
+                        <button
+                            id="refresh-button"
+                            type="button"
+                            class="button secondary full"
+                            style="margin-top:15px">
+
+                            Muat Ulang Data ↺
+
+                        </button>
+
+                    </aside>
+
+
+                    <!-- FORMULIR PENGALAMAN -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+
+                            <h2 id="form-title">
+                                Tambah Pengalaman
+                            </h2>
+
+                        </div>
+
+
+                        <form id="experience-form">
+
+                            <div class="field">
+
+                                <label for="title">
+                                    Nama Pengalaman / Proyek
+                                </label>
+
+                                <input
+                                    id="title"
+                                    required
+                                    maxlength="200"
+                                    placeholder="Contoh: CORTEXIA"
+                                >
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div>
+
+                                    <label for="role">
+                                        Jabatan / Peran
+                                    </label>
+
+                                    <input
+                                        id="role"
+                                        placeholder="Contoh: Ketua Tim"
+                                    >
+
+                                </div>
+
+                                <div>
+
+                                    <label for="organization">
+                                        Organisasi / Instansi
+                                    </label>
+
+                                    <input
+                                        id="organization"
+                                        placeholder="Nama organisasi"
+                                    >
+
+                                </div>
+
+                                <div>
+
+                                    <label for="category">
+                                        Kategori
+                                    </label>
+
+                                    <select id="category" required>
+                                    </select>
+
+                                </div>
+
+                                <div>
+
+                                    <label for="period">
+                                        Periode
+                                    </label>
+
+                                    <input
+                                        id="period"
+                                        placeholder="Contoh: 2026"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field" style="margin-top:20px">
+
+                                <label for="description">
+                                    Deskripsi Pengalaman
+                                </label>
+
+                                <textarea
+                                    id="description"
+                                    rows="5"
+                                    placeholder="Ceritakan pengalaman dan kontribusimu..."
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="skills">
+                                    Keahlian
+                                </label>
+
+                                <input
+                                    id="skills"
+                                    placeholder="UI/UX, React.js, Leadership"
+                                >
+
+                                <p class="muted">
+                                    Pisahkan setiap keahlian dengan koma.
+                                </p>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="sort-order">
+                                    Urutan Tampilan
+                                </label>
+
+                                <input
+                                    id="sort-order"
+                                    type="number"
+                                    min="0"
+                                    max="2147483647"
+                                    step="1"
+                                    value="0"
+                                    required
+                                >
+
+                                <p class="muted">
+                                    Angka lebih kecil ditampilkan lebih dahulu.
+                                </p>
+                            
+<div class="checkbox-row">
+
+    <label>
+        <input
+            type="checkbox"
+            id="featured"
+        >
+        Pengalaman Unggulan
+    </label>
+
+    <label>
+        <input
+            type="checkbox"
+            id="selected-work"
+        >
+        Proyek Pilihan
+    </label>
+
+    <label>
+        <input
+            type="checkbox"
+            id="published"
+            checked
+        >
+        Publikasikan
+    </label>
+
+</div>
+                            <!-- UNGGAH DOKUMENTASI -->
+
+                            <div class="upload-area">
+
+                                <h3>Unggah Dokumentasi</h3>
+
+                                <p class="muted">
+                                    Pilih beberapa gambar atau PDF sekaligus.
+                                    Maksimal 10 MiB per file.
+                                </p>
+
+                                <div class="field">
+
+                                    <label for="doc-category">
+                                        Jenis Dokumentasi
+                                    </label>
+
+                                    <select id="doc-category">
+                                    </select>
+
+                                </div>
+
+                                <input
+                                    id="files"
+                                    type="file"
+                                    multiple
+                                    accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.pdf"
+                                >
+
+                                <p id="file-info"
+                                   class="muted"
+                                   style="margin:12px 0 0">
+
+                                    Belum ada file dipilih.
+
+                                </p>
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="save-button"
+                                    class="button">
+
+                                    Simpan Pengalaman
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="cancel-button"
+                                    class="button secondary">
+
+                                    Kosongkan Formulir
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="delete-button"
+                                    class="button danger"
+                                    hidden>
+
+                                    Hapus Pengalaman
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <!-- DOKUMENTASI TERSIMPAN -->
+
+                        <div
+                            id="documentation-section"
+                            class="documentation-section"
+                            hidden>
+
+                            <h2 style="font-size:23px">
+
+                                Dokumentasi Tersimpan
+
+                            </h2>
+
+                            <p class="muted">
+
+                                Pilih foto sampul atau hapus
+                                dokumentasi yang tidak diperlukan.
+
+                            </p>
+
+                            <div
+                                id="documentation-grid"
+                                class="documentation-grid">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </fieldset>
+
+        </main>
+
+    </section>
+
+
+    <!-- LOGIKA PANEL ADMIN -->
+
+    <script type="module">
+
+        const $ = id => document.getElementById(id);
+
+        let supabase;
+        let bucket;
+        let categories = {};
+        let docCategories = {};
+
+        let experiences = [];
+        let currentId = null;
+        let busy = false;
+
+
+        const MIME_TYPES = {
+
+            jpg: "image/jpeg",
+            jpeg: "image/jpeg",
+            png: "image/png",
+            webp: "image/webp",
+            gif: "image/gif",
+            avif: "image/avif",
+            pdf: "application/pdf"
+
+        };
+
+
+        // =====================================
+        // HELPER
+        // =====================================
+
+        function element(tag, className, text) {
+
+            const node = document.createElement(tag);
+
+            if (className) {
+                node.className = className;
+            }
+
+            if (text !== undefined) {
+                node.textContent = text;
+            }
+
+            return node;
+
+        }
+
+
+        function showStatus(message, type = "") {
+
+            $("status").className = "status " + type;
+
+            $("status").textContent = message;
+
+        }
+
+
+        function check(result) {
+
+            if (result.error) {
+                throw result.error;
+            }
+
+            return result.data;
+
+        }
+
+
+        function extension(filename) {
+
+            return filename.split(".").pop().toLowerCase();
+
+        }
+
+
+        function isImage(filename) {
+
+            return Boolean(
+                MIME_TYPES[extension(filename)]?.startsWith("image/")
+            );
+
+        }
+
+
+        function storage() {
+
+            return supabase.storage.from(bucket);
+
+        }
+
+
+        function setBusy(value) {
+
+            busy = value;
+
+            $("workspace-fields").disabled = value;
+
+            $("login-fields").disabled = value;
+
+            $("logout-button").disabled = value;
+
+        }
+
+
+        async function run(task) {
+
+            if (busy) return;
+
+            setBusy(true);
+
+            try {
+
+                await task();
+
+            } catch (error) {
+
+                showStatus(
+                    "Terjadi kendala: " + error.message,
+                    "error"
+                );
+
+                console.error(error);
+
+            } finally {
+
+                setBusy(false);
+
+            }
+
+        }
+
+
+        function createButton(text, className, handler) {
+
+            const button = element(
+                "button",
+                className,
+                text
+            );
+
+            button.type = "button";
+
+            button.addEventListener("click", handler);
+
+            return button;
+
+        }
+
+
+        function fillOptions(select, options) {
+
+            select.replaceChildren();
+
+            Object.entries(options).forEach(([value, label]) => {
+
+                const option = element("option", "", label);
+
+                option.value = value;
+
+                select.appendChild(option);
+
+            });
+
+        }
+
+
+        // =====================================
+        // AUTENTIKASI ADMIN
+        // =====================================
+
+        async function verifyAdmin() {
+
+            const userData = check(
+                await supabase.auth.getUser()
+            );
+
+            if (!userData.user) {
+
+                throw new Error("Silakan login terlebih dahulu.");
+
+            }
+
+            const admin = check(
+                await supabase.rpc("is_admin")
+            );
+
+            if (admin !== true) {
+
+                await supabase.auth.signOut({
+                    scope: "local"
+                });
+
+                throw new Error(
+                    "Akun ini tidak memiliki izin administrator."
+                );
+
+            }
+
+            return userData.user;
+
+        }
+
+
+        async function openDashboard() {
+
+            const user = await verifyAdmin();
+
+            $("admin-email").textContent =
+                "Masuk sebagai: " + (user.email || "Admin");
+
+            $("login-view").hidden = true;
+
+            $("admin-view").hidden = false;
+
+            await loadExperiences();
+
+            showStatus(
+                "Berhasil masuk ke panel admin.",
+                "success"
+            );
+
+        }
+
+
+        function openLogin() {
+
+            experiences = [];
+
+            currentId = null;
+
+            $("experience-list").replaceChildren();
+
+            $("documentation-grid").replaceChildren();
+
+            $("experience-form").reset();
+
+            $("admin-email").textContent = "";
+
+            $("admin-view").hidden = true;
+
+            $("login-view").hidden = false;
+
+        }
+
+
+        $("login-form").addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            run(async () => {
+
+                showStatus("Memeriksa akun admin...");
+
+                try {
+
+                    check(
+                        await supabase.auth.signInWithPassword({
+
+                            email: $("email").value.trim(),
+
+                            password: $("password").value
+
+                        })
+                    );
+
+                    await openDashboard();
+
+                } finally {
+
+                    $("password").value = "";
+
+                }
+
+            });
+
+        });
+
+
+        $("logout-button").addEventListener("click", () => {
+
+            run(async () => {
+
+                check(
+                    await supabase.auth.signOut({
+                        scope: "local"
+                    })
+                );
+
+                openLogin();
+
+                showStatus(
+                    "Berhasil keluar dari akun admin.",
+                    "success"
+                );
+
+            });
+
+        });
+
+
+        // =====================================
+        // MEMUAT DATA
+        // =====================================
+
+        async function loadExperiences(selectedId = null) {
+
+            experiences = check(
+
+                await supabase
+
+                    .from("experiences")
+
+                    .select("*, experience_documentation(*)")
+
+                    .order("sort_order", { ascending: true })
+
+                    .order("created_at", { ascending: false })
+
+            ) || [];
+
+
+            updateStatistics();
+
+            await openEditor(selectedId);
+
+        }
+
+
+        function updateStatistics() {
+
+            $("stat-total").textContent =
+                experiences.length;
+
+            $("stat-published").textContent =
+                experiences.filter(item =>
+                    item.is_published
+                ).length;
+
+            $("stat-featured").textContent =
+                experiences.filter(item =>
+                    item.is_featured
+                ).length;
+
+            $("stat-docs").textContent =
+                experiences.reduce((total, item) => {
+
+                    return total +
+                        (item.experience_documentation || []).length;
+
+                }, 0);
+
+        }
+
+
+        // =====================================
+        // DAFTAR PENGALAMAN
+        // =====================================
+
+        function renderList() {
+
+            const list = $("experience-list");
+
+            const query = $("search").value.trim().toLowerCase();
+
+            list.replaceChildren();
+
+            const filtered = experiences.filter(item => {
+
+                return [
+
+                    item.title,
+
+                    item.role,
+
+                    item.organization,
+
+                    item.description,
+
+                    categories[item.category],
+
+                    ...(item.skills || [])
+
+                ].join(" ").toLowerCase().includes(query);
+
+            });
+
+
+            if (!filtered.length) {
+
+                list.append(
+                    element(
+                        "div",
+                        "empty",
+                        "Tidak ada pengalaman ditemukan."
+                    )
+                );
+
+                return;
+
+            }
+
+
+            filtered.forEach(item => {
+
+                const button = createButton(
+                    "",
+                    "experience-item",
+                    () => run(() => openEditor(item.id))
+                );
+
+                button.classList.toggle(
+                    "active",
+                    currentId === item.id
+                );
+
+                button.append(
+
+                    element("h3", "", item.title),
+
+                    element(
+                        "p",
+                        "",
+                        item.role || categories[item.category]
+                    ),
+
+                    element(
+                        "span",
+                        "tag " + (
+                            item.is_published ? "published" : ""
+                        ),
+                        item.is_published
+                            ? "Dipublikasikan"
+                            : "Draf"
+                    ),
+
+                    element(
+                        "span",
+                        "tag",
+                        (item.experience_documentation || []).length +
+                        " Dokumentasi"
+                    )
+
+                );
+
+                if (item.is_featured) {
+
+                    button.append(
+                        element(
+                            "span",
+                            "tag featured",
+                            "Unggulan"
+                        )
+                    );
+
+                }
+
+                list.appendChild(button);
+
+            });
+
+        }
+
+
+        $("search").addEventListener("input", renderList);
+
+
+        // =====================================
+        // MEMBUKA FORMULIR
+        // =====================================
+
+        async function openEditor(id = null) {
+
+            const item = experiences.find(
+                experience => experience.id === id
+            );
+
+            currentId = item?.id || null;
+
+            $("experience-form").reset();
+
+            $("files").value = "";
+
+            $("file-info").textContent =
+                "Belum ada file dipilih.";
+
+            $("documentation-grid").replaceChildren();
+
+            $("delete-button").hidden = !item;
+
+            $("documentation-section").hidden = !item;
+
+
+            if (!item) {
+
+                $("form-title").textContent =
+                    "Tambah Pengalaman";
+
+                $("save-button").textContent =
+                    "Simpan Pengalaman";
+
+                $("published").checked = true;
+
+                const highestOrder = experiences.reduce(
+                    (max, experience) =>
+                        Math.max(max, experience.sort_order || 0),
+                    0
+                );
+
+                $("sort-order").value = highestOrder + 1;
+
+            } else {
+
+                $("form-title").textContent =
+                    "Edit Pengalaman";
+
+                $("save-button").textContent =
+                    "Simpan Perubahan";
+
+                $("title").value = item.title || "";
+
+                $("role").value = item.role || "";
+
+                $("organization").value =
+                    item.organization || "";
+
+                $("category").value = item.category;
+
+                $("period").value = item.period || "";
+
+                $("description").value =
+                    item.description || "";
+
+                $("skills").value =
+                    (item.skills || []).join(", ");
+
+                $("sort-order").value =
+                    item.sort_order || 0;
+
+                
+$("featured").checked =
+    item.is_featured;
+
+$("selected-work").checked =
+    item.is_selected_work === true;
+
+
+                $("published").checked =
+                    item.is_published;
+
+            }
+
+
+            renderList();
+
+            if (item) {
+
+                await renderDocumentation(item);
+
+            }
+
+        }
+
+
+        $("new-button").addEventListener("click", () => {
+
+            run(() => openEditor());
+
+        });
+
+
+        $("cancel-button").addEventListener("click", () => {
+
+            run(() => openEditor());
+
+        });
+
+
+        $("refresh-button").addEventListener("click", () => {
+
+            run(async () => {
+
+                await loadExperiences(currentId);
+
+                showStatus(
+                    "Data berhasil diperbarui.",
+                    "success"
+                );
+
+            });
+
+        });
+
+
+        // =====================================
+        // VALIDASI FILE
+        // =====================================
+
+        function validateFiles(files) {
+
+            for (const file of files) {
+
+                const ext = extension(file.name);
+
+                if (!MIME_TYPES[ext]) {
+
+                    throw new Error(
+                        "Format file tidak didukung: " +
+                        file.name
+                    );
+
+                }
+
+                if (file.type && file.type !== MIME_TYPES[ext]) {
+
+                    throw new Error(
+                        "Jenis file tidak sesuai: " +
+                        file.name
+                    );
+
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+
+                    throw new Error(
+                        "Ukuran file melebihi 10 MiB: " +
+                        file.name
+                    );
+
+                }
+
+                if (file.size === 0) {
+
+                    throw new Error(
+                        "File kosong: " + file.name
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        $("files").addEventListener("change", () => {
+
+            const files = [...$("files").files];
+
+            $("file-info").textContent = files.length
+
+                ? files.length + " file dipilih."
+
+                : "Belum ada file dipilih.";
+
+        });
+
+
+        // =====================================
+        // MEMBUAT SLUG
+        // =====================================
+
+        function makeSlug(title) {
+
+            const base = title
+
+                .toLowerCase()
+
+                .normalize("NFD")
+
+                .replace(/[\u0300-\u036f]/g, "")
+
+                .replace(/[^a-z0-9]+/g, "-")
+
+                .replace(/^-+|-+$/g, "")
+
+                .slice(0, 100);
+
+            return (base || "pengalaman") +
+                "-" + crypto.randomUUID();
+
+        }
+
+
+        // =====================================
+        // UNGGAH DOKUMENTASI
+        // =====================================
+
+        async function uploadDocumentation(
+            experienceId,
+            files,
+            category
+        ) {
+
+            if (!files.length) return [];
+
+            const existing = check(
+
+                await supabase
+
+                    .from("experience_documentation")
+
+                    .select("id, is_cover, sort_order")
+
+                    .eq("experience_id", experienceId)
+
+            ) || [];
+
+
+            let hasCover = existing.some(
+                item => item.is_cover
+            );
+
+            let sortOrder = existing.reduce(
+                (max, item) =>
+                    Math.max(max, item.sort_order || 0),
+                0
+            );
+
+            const failures = [];
+
+
+            for (let i = 0; i < files.length; i++) {
+
+                const file = files[i];
+
+                const ext = extension(file.name);
+
+                const path = experienceId +
+                    "/" +
+                    crypto.randomUUID() +
+                    "." +
+                    ext;
+
+                let uploaded = false;
+
+                showStatus(
+                    "Mengunggah dokumentasi " +
+                    (i + 1) +
+                    " dari " +
+                    files.length +
+                    "..."
+                );
+
+
+                try {
+
+                    check(
+
+                        await storage().upload(
+                            path,
+                            file,
+                            {
+                                contentType: MIME_TYPES[ext],
+                                upsert: false
+                            }
+                        )
+
+                    );
+
+                    uploaded = true;
+
+                    const cover =
+                        !hasCover && isImage(file.name);
+
+                    const caption = file.name
+
+                        .replace(/\.[^.]+$/, "")
+
+                        .replace(/[_-]+/g, " ");
+
+
+                    check(
+
+                        await supabase
+
+                            .from("experience_documentation")
+
+                            .insert({
+
+                                experience_id: experienceId,
+
+                                storage_path: path,
+
+                                title: caption,
+
+                                description: "",
+
+                                alt_text: caption,
+
+                                category: category,
+
+                                is_cover: cover,
+
+                                sort_order: ++sortOrder
+
+                            })
+
+                    );
+
+
+                    if (cover) {
+
+                        hasCover = true;
+
+                    }
+
+                } catch (error) {
+
+                    let message =
+                        file.name + ": " + error.message;
+
+
+                    if (uploaded) {
+
+                        const cleanup =
+                            await storage().remove([path]);
+
+                        if (cleanup.error) {
+
+                            message +=
+                                " (Pembersihan file gagal: " +
+                                path + ")";
+
+                        }
+
+                    }
+
+                    failures.push(message);
+
+                }
+
+            }
+
+            return failures;
+
+        }
+
+
+        // =====================================
+        // SIMPAN PENGALAMAN
+        // =====================================
+
+        $("experience-form").addEventListener(
+            "submit",
+            event => {
+
+                event.preventDefault();
+
+                run(async () => {
+
+                    const title = $("title").value.trim();
+
+                    if (!title) {
+
+                        throw new Error(
+                            "Nama pengalaman wajib diisi."
+                        );
+
+                    }
+
+                    const files = [...$("files").files];
+
+                    validateFiles(files);
+
+                    const docCategory =
+                        $("doc-category").value;
+
+
+                    const payload = {
+
+                        title: title,
+
+                        role: $("role").value.trim(),
+
+                        organization:
+                            $("organization").value.trim(),
+
+                        category: $("category").value,
+
+                        period: $("period").value.trim(),
+
+                        description:
+                            $("description").value.trim(),
+
+                        skills: $("skills").value
+
+                            .split(",")
+
+                            .map(skill => skill.trim())
+
+                            .filter(Boolean),
+
+                        sort_order:
+                            Number($("sort-order").value),
+
+                        
+is_featured: $("featured").checked,
+
+is_selected_work: $("selected-work").checked,
+
+
+                        is_published: $("published").checked,
+
+                        updated_at: new Date().toISOString()
+
+                    };
+
+
+                    showStatus(
+                        "Menyimpan pengalaman..."
+                    );
+
+
+                    let saved;
+
+
+                    if (currentId) {
+
+                        saved = check(
+
+                            await supabase
+
+                                .from("experiences")
+
+                                .update(payload)
+
+                                .eq("id", currentId)
+
+                                .select("id")
+
+                                .single()
+
+                        );
+
+                    } else {
+
+                        saved = check(
+
+                            await supabase
+
+                                .from("experiences")
+
+                                .insert({
+
+                                    ...payload,
+
+                                    slug: makeSlug(title)
+
+                                })
+
+                                .select("id")
+
+                                .single()
+
+                        );
+
+                    }
+
+
+                    currentId = saved.id;
+
+
+                    let failures = [];
+
+
+                    try {
+
+                        failures = await uploadDocumentation(
+
+                            currentId,
+
+                            files,
+
+                            docCategory
+
+                        );
+
+                    } catch (error) {
+
+                        failures.push(error.message);
+
+                    }
+
+
+                    $("files").value = "";
+
+                    await loadExperiences(currentId);
+
+
+                    if (failures.length) {
+
+                        showStatus(
+
+                            "Pengalaman berhasil disimpan, " +
+                            "tetapi beberapa dokumentasi gagal:\n\n" +
+
+                            failures.join("\n") +
+
+                            "\n\nPilih kembali file yang gagal.",
+
+                            "warning"
+
+                        );
+
+                    } else {
+
+                        showStatus(
+
+                            "Pengalaman dan dokumentasi " +
+                            "berhasil disimpan!",
+
+                            "success"
+
+                        );
+
+                    }
+
+                });
+
+            }
+        );
+
+
+        // =====================================
+        // MENAMPILKAN DOKUMENTASI
+        // =====================================
+
+        async function renderDocumentation(item) {
+
+            const grid = $("documentation-grid");
+
+            grid.replaceChildren();
+
+            const docs = [
+                ...(item.experience_documentation || [])
+            ].sort((a, b) => {
+
+                return Number(b.is_cover) -
+                    Number(a.is_cover) ||
+                    a.sort_order - b.sort_order;
+
+            });
+
+
+            if (!docs.length) {
+
+                grid.append(
+                    element(
+                        "div",
+                        "empty",
+                        "Belum ada dokumentasi tersimpan."
+                    )
+                );
+
+                return;
+
+            }
+
+
+            const cards = await Promise.all(
+
+                docs.map(async doc => {
+
+                    const card = element(
+                        "article",
+                        "documentation-card"
+                    );
+
+                    const preview = element(
+                        "div",
+                        "document-placeholder",
+                        "Dokumentasi"
+                    );
+
+                    const content = element(
+                        "div",
+                        "documentation-content"
+                    );
+
+                    const actions = element(
+                        "div",
+                        "documentation-actions"
+                    );
+
+
+                    try {
+
+                        const signed = check(
+
+                            await storage().createSignedUrl(
+
+                                doc.storage_path,
+
+                                600
+
+                            )
+
+                        );
+
+
+                        if (isImage(doc.storage_path)) {
+
+                            const img = document.createElement(
+                                "img"
+                            );
+
+                            img.src = signed.signedUrl;
+
+                            img.alt =
+                                doc.alt_text || doc.title;
+
+                            img.loading = "lazy";
+
+                            img.addEventListener("error", () => {
+
+                                img.replaceWith(
+                                    element(
+                                        "div",
+                                        "document-placeholder",
+                                        "Pratinjau tidak tersedia"
+                                    )
+                                );
+
+                            }, { once: true });
+
+                            card.appendChild(img);
+
+                        } else {
+
+                            preview.textContent = "PDF";
+
+                            card.appendChild(preview);
+
+                        }
+
+
+                        const link = element(
+
+                            "a",
+
+                            "button secondary small",
+
+                            "Lihat File"
+
+                        );
+
+                        link.href = signed.signedUrl;
+
+                        link.target = "_blank";
+
+                        link.rel = "noopener noreferrer";
+
+                        actions.appendChild(link);
+
+
+                    } catch {
+
+                        preview.textContent =
+                            "Pratinjau tidak tersedia";
+
+                        card.appendChild(preview);
+
+                    }
+
+
+                    content.append(
+
+                        element(
+                            "p",
+                            "",
+                            doc.title || "Dokumentasi"
+                        ),
+
+                        element(
+                            "span",
+                            "tag",
+                            docCategories[doc.category] ||
+                            "Dokumentasi"
+                        )
+
+                    );
+
+
+                    if (doc.is_cover) {
+
+                        content.append(
+                            element(
+                                "span",
+                                "tag featured",
+                                "Foto Sampul"
+                            )
+                        );
+
+                    } else if (isImage(doc.storage_path)) {
+
+                        actions.append(
+
+                            createButton(
+
+                                "Jadikan Sampul",
+
+                                "button secondary small",
+
+                                () => run(
+                                    () => setCover(doc)
+                                )
+
+                            )
+
+                        );
+
+                    }
+
+
+                    actions.append(
+
+                        createButton(
+
+                            "Hapus",
+
+                            "button danger small",
+
+                            () => {
+
+                                if (!confirm(
+                                    "Hapus dokumentasi ini?"
+                                )) return;
+
+                                run(() =>
+                                    deleteDocumentation(doc)
+                                );
+
+                            }
+
+                        )
+
+                    );
+
+
+                    content.appendChild(actions);
+
+                    card.appendChild(content);
+
+                    return card;
+
+                })
+
+            );
+
+
+            grid.append(...cards);
+
+        }
+
+
+        // =====================================
+        // MEMILIH FOTO SAMPUL
+        // =====================================
+
+        async function setCover(doc) {
+
+            check(
+
+                await supabase
+
+                    .from("experience_documentation")
+
+                    .update({ is_cover: false })
+
+                    .eq("experience_id", doc.experience_id)
+
+                    .eq("is_cover", true)
+
+            );
+
+
+            check(
+
+                await supabase
+
+                    .from("experience_documentation")
+
+                    .update({ is_cover: true })
+
+                    .eq("id", doc.id)
+
+                    .eq("experience_id", doc.experience_id)
+
+            );
+
+
+            await loadExperiences(doc.experience_id);
+
+            showStatus(
+                "Foto sampul berhasil diperbarui.",
+                "success"
+            );
+
+        }
+
+
+        // =====================================
+        // HAPUS DOKUMENTASI
+        // =====================================
+
+        async function deleteDocumentation(doc) {
+
+            check(
+
+                await storage().remove([
+                    doc.storage_path
+                ])
+
+            );
+
+
+            check(
+
+                await supabase
+
+                    .from("experience_documentation")
+
+                    .delete()
+
+                    .eq("id", doc.id)
+
+                    .eq("experience_id", doc.experience_id)
+
+            );
+
+
+            await loadExperiences(doc.experience_id);
+
+            showStatus(
+                "Dokumentasi berhasil dihapus.",
+                "success"
+            );
+
+        }
+
+
+        // =====================================
+        // HAPUS PENGALAMAN
+        // =====================================
+
+        $("delete-button").addEventListener("click", () => {
+
+            const item = experiences.find(
+                experience => experience.id === currentId
+            );
+
+            if (!item) return;
+
+
+            const confirmed = confirm(
+
+                'Hapus pengalaman "' +
+
+                item.title +
+
+                '" beserta seluruh dokumentasinya?\n\n' +
+
+                "Tindakan ini tidak dapat dibatalkan."
+
+            );
+
+            if (!confirmed) return;
+
+
+            run(async () => {
+
+                showStatus(
+                    "Menghapus pengalaman..."
+                );
+
+                const docs = check(
+
+                    await supabase
+
+                        .from("experience_documentation")
+
+                        .select("storage_path")
+
+                        .eq("experience_id", item.id)
+
+                ) || [];
+
+
+                const paths = docs.map(
+                    doc => doc.storage_path
+                );
+
+
+                // Hapus file dari Storage terlebih dahulu.
+
+                for (let i = 0; i < paths.length; i += 100) {
+
+                    check(
+
+                        await storage().remove(
+                            paths.slice(i, i + 100)
+                        )
+
+                    );
+
+                }
+
+
+                // Metadata dokumentasi terhapus melalui
+                // aturan ON DELETE CASCADE.
+
+                check(
+
+                    await supabase
+
+                        .from("experiences")
+
+                        .delete()
+
+                        .eq("id", item.id)
+
+                );
+
+
+                await loadExperiences();
+
+                showStatus(
+
+                    "Pengalaman berhasil dihapus " +
+                    "beserta dokumentasinya.",
+
+                    "success"
+
+                );
+
+            });
+
+        });
+
+
+        // =====================================
+        // INISIALISASI
+        // =====================================
+
+        async function initialize() {
+
+            try {
+
+                const config = await import(
+                    "./js/supabase-config.js"
+                );
+
+                supabase = config.supabase;
+
+                bucket = config.STORAGE_BUCKET;
+
+                categories = config.CATEGORIES;
+
+                docCategories =
+                    config.DOCUMENTATION_CATEGORIES;
+
+
+                fillOptions(
+                    $("category"),
+                    categories
+                );
+
+                fillOptions(
+                    $("doc-category"),
+                    docCategories
+                );
+
+
+                const sessionData = check(
+
+                    await supabase.auth.getSession()
+
+                );
+
+
+                if (sessionData.session) {
+
+                    await run(openDashboard);
+
+                } else {
+
+                    $("login-fields").disabled = false;
+
+                    showStatus(
+                        "Silakan masuk menggunakan akun admin."
+                    );
+
+                }
+
+            } catch (error) {
+
+                showStatus(
+
+                    "Gagal menghubungkan panel admin: " +
+                    error.message,
+
+                    "error"
+
+                );
+
+            }
+
+        }
+
+
+        initialize();
+
+    </script>
+
+</body>
+</html>

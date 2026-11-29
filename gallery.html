@@ -1,223 +1,1470 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design Archive | Ludvie Pradya</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <title>Galeri Karya | Ludvie Pradya</title>
+
+    <link rel="icon" href="img/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
         :root {
+            --pink: #f43f5e;
+            --pink-dark: #be123c;
             --pink-light: #fff5f7;
-            --pink-accent: #ffb6c1;
-            --dark: #1a1a1a;
+            --border: #f0e1e7;
+            --dark: #222;
+            --muted: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: white;
             color: var(--dark);
         }
 
-        .font-aesthetic { font-family: 'Playfair Display', serif; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #fb7185;
+            outline-offset: 4px;
+        }
+
+        /* NAVIGASI */
+
+        .navigation {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 6%;
+            background: #fffffff0;
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand span {
+            color: var(--pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--pink-dark);
+        }
+
+        /* KONTEN */
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 140px 6% 90px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--pink-dark);
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(48px, 8vw, 100px);
+            line-height: 1.05;
+            letter-spacing: -.045em;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+            font-style: italic;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 600px;
+        }
+
+        .statistics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 35px 0 60px;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 45px;
+            color: var(--pink);
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* PENCARIAN DAN FILTER */
+
+        .search-input {
+            width: 100%;
+            padding: 17px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fffafb;
+            font-size: 13px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 18px 0 25px;
+        }
+
+        .filter-button {
+            padding: 11px 17px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: white;
+            color: #666;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .filter-button.active,
+        .filter-button:hover {
+            background: var(--pink-dark);
+            color: white;
+            border-color: var(--pink-dark);
+        }
+
+        .result-count {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* GALERI */
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns:
+                repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: 23px;
         }
 
-        .card-zoom {
-            overflow: hidden;
+        .gallery-card {
+            min-width: 0;
+            border: 1px solid var(--border);
             border-radius: 24px;
+            overflow: hidden;
+            background: white;
+            transition: .3s;
+            animation: appear .5s ease both;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px #e11d4810;
+        }
+
+        .preview {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            aspect-ratio: 4 / 3;
             background: var(--pink-light);
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: none;
+            padding: 0;
+            overflow: hidden;
         }
 
-        .card-zoom:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.2);
+        .preview img {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: contain;
+            transition: transform .4s;
         }
 
-        .card-zoom img {
-            transition: transform 0.8s ease;
-            filter: saturate(0.8);
+        .preview:hover img {
+            transform: scale(1.035);
         }
 
-        .card-zoom:hover img {
-            transform: scale(1.1);
-            filter: saturate(1.2);
+        .placeholder {
+            color: var(--pink-dark);
+            font-size: 12px;
+            padding: 20px;
+            text-align: center;
         }
 
-        .section-tag {
-            font-size: 10px;
+        .card-content {
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-category {
+            color: var(--pink-dark);
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--pink-accent);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            line-height: 1.3;
+            margin: 10px 0;
+        }
+
+        .card-experience {
+            color: var(--pink-dark);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 45px 20px;
+            border: 1px dashed #f2cbd7;
+            background: #fffafb;
+            border-radius: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            width: min(1100px, 95vw);
+            max-height: 94vh;
+            padding: 20px;
+            border: none;
+            border-radius: 22px;
+            background: #171717;
+            color: white;
+            overflow: auto;
+        }
+
+        .lightbox::backdrop {
+            background: #000000df;
+            backdrop-filter: blur(7px);
+        }
+
+        .lightbox-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .lightbox-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lightbox-button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #ffffff18;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .lightbox-stage {
+            display: grid;
+            place-items: center;
+            min-height: 150px;
+            max-height: 70vh;
+            overflow: auto;
+        }
+
+        .lightbox-stage img {
+            display: block;
+            max-width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+        }
+
+        .lightbox-stage.zoomed {
             display: block;
         }
 
-        .nav-link-active {
-            border-bottom: 2px solid var(--pink-accent);
-            color: var(--pink-accent);
+        .lightbox-stage.zoomed img {
+            width: 160%;
+            max-width: none;
+            max-height: none;
         }
+
+        .lightbox-caption {
+            text-align: center;
+            font-size: 12px;
+            color: #ddd;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .lightbox-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: var(--pink-light);
+            border-top: 1px solid var(--border);
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            font-style: italic;
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        footer a {
+            display: inline-block;
+            margin: 15px 10px;
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .container {
+                padding: 110px 5% 65px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat strong {
+                font-size: 35px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
     </style>
 </head>
+
 <body>
 
-    <nav class="fixed top-0 w-full p-6 flex justify-between items-center z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <a href="index.html" class="text-xs font-bold tracking-widest uppercase hover:text-pink-400 transition">Back to Hub</a>
-        <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest">
-            <a href="#himatif" class="hover:text-pink-400">Himatif</a>
-            <a href="#mostaneer" class="hover:text-pink-400">Mostaneer</a>
-            <a href="#ercom" class="hover:text-pink-400">Ercom</a>
-            <a href="#awards" class="hover:text-pink-400 text-pink-500 underline underline-offset-4">Awards</a>
+    <!-- NAVIGASI -->
+
+    <nav class="navigation">
+
+        <a href="index.html" class="brand">
+            LPPS<span>.</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">Beranda</a>
+
+            <a href="experience.html">Pengalaman</a>
+
+            <a href="gallery.html"
+               class="active"
+               aria-current="page">
+
+                Galeri
+
+            </a>
+
         </div>
+
     </nav>
 
-    <header class="pt-32 pb-20 px-[8%]">
-        <h1 class="font-aesthetic text-6xl md:text-8xl italic">Design Archive.</h1>
-        <p class="text-gray-400 mt-6 max-w-xl text-lg font-light">Kumpulan dokumentasi visual, identitas organisasi, dan pencapaian kompetisi dalam perjalanan informatika saya.</p>
-    </header>
 
-    <main class="px-[8%] space-y-32 pb-40">
+    <!-- KONTEN UTAMA -->
 
-        <section id="himatif">
-            <div class="flex items-center space-x-4 mb-10">
-                <h2 class="font-aesthetic text-4xl italic">HIMATIF</h2>
-                <div class="h-[1px] flex-grow bg-pink-100"></div>
-            </div>
-            <div class="gallery-grid">
-                <div class="card-zoom">
-                    <img src="img/OBJECT ORIENTED.png" class="w-full aspect-square object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Banner</span>
-                        <h3 class="font-aesthetic text-xl italic">Thumbnail</h3>
-                    </div>
-                </div>
-                <div class="card-zoom">
-                    <img src="img/Tak berjudul1_20260110135428.png" class="w-full aspect-square object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Ilustrasin</span>
-                        <h3 class="font-aesthetic text-xl italic">Stickers</h3>
-                    </div>
-                </div>
-                <div class="card-zoom">
-                    <img src="img/Tak berjudul1_20260110144101.png" class="w-full aspect-square object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Ilustrasi</span>
-                        <h3 class="font-aesthetic text-xl italic">Stickers</h3>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main class="container">
 
-        <section id="mostaneer">
-            <div class="flex items-center space-x-4 mb-10">
-                <h2 class="font-aesthetic text-4xl italic">Mostaneer Project</h2>
-                <div class="h-[1px] flex-grow bg-pink-100"></div>
-            </div>
-            <div class="gallery-grid">
-                <div class="card-zoom">
-                    <img src="img/ucapan mostaneer (1).png" class="w-full h-80 object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Feed Design</span>
-                        <h3 class="font-aesthetic text-xl italic">Instagram Layout Grid</h3>
-                    </div>
-                </div>
-                <div class="card-zoom">
-                    <img src="img/1000185788.png" class="w-full h-80 object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Ilustrasi</span>
-                        <h3 class="font-aesthetic text-xl italic">Animation</h3>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <header class="hero">
 
-        <section id="ercom">
-            <div class="flex items-center space-x-4 mb-10">
-                <h2 class="font-aesthetic text-4xl italic">Feeds</h2>
-                <div class="h-[1px] flex-grow bg-pink-100"></div>
-            </div>
-            <div class="gallery-grid">
-                <div class="card-zoom">
-                    <img src="img/logo.png" class="w-full aspect-video object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Adhikaya</span>
-                        <h3 class="font-aesthetic text-xl italic">Logo</h3>
-                    </div>
-                </div>
-                <div class="card-zoom">
-                    <img src="img/FEEDS INSTAGRAM ADHIKAYA ERCOM 2026 (2).png" class="w-full aspect-video object-cover">
-                    <div class="p-6">
-                        <span class="section-tag">Ucapan Idul Fitri</span>
-                        <h3 class="font-aesthetic text-xl italic">Feeds</h3>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <p class="eyebrow">
+                Arsip Visual & Kreativitas
+            </p>
 
-        <section id="awards" class="bg-pink-50 -mx-[8%] px-[8%] py-24 rounded-[60px]">
-            <div class="flex items-center space-x-4 mb-16">
-                <h2 class="font-aesthetic text-5xl italic">Achievements.</h2>
-                <div class="h-[1px] flex-grow bg-pink-200"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white p-2 rounded-[32px] shadow-sm flex items-center group cursor-pointer hover:shadow-xl transition duration-500">
-                    <div class="w-32 h-32 bg-pink-100 rounded-[28px] flex-shrink-0 overflow-hidden">
-                        <img src="img/1.jpeg" class="w-full h-full object-cover">
-                    </div>
-                    <div class="px-8">
-                        <p class="text-[10px] font-bold text-pink-300 uppercase tracking-widest">Competition 2026</p>
-                        <h4 class="font-aesthetic text-xl italic mt-1">Juara 2 Lomba Poster Digital</h4>
-                        <p class="text-xs text-gray-400 mt-2">UKM Mostaneer FT KBM UNIB - "Ibnu Sina"</p>
-                    </div>
+            <h1>
+                Galeri <br>
+                <span>Karya.</span>
+            </h1>
+
+            <p class="hero-description">
+                Kumpulan dokumentasi perjalanan,
+                karya kreatif, pengembangan teknologi,
+                kegiatan organisasi, dan pencapaian.
+            </p>
+
+            <div class="statistics">
+
+                <div class="stat">
+                    <strong id="total-docs">—</strong>
+                    <span>Dokumentasi</span>
                 </div>
-                
-                <div class="bg-white p-2 rounded-[32px] shadow-sm flex items-center group cursor-pointer hover:shadow-xl transition duration-500">
-                    <div class="w-32 h-32 bg-pink-100 rounded-[28px] flex-shrink-0 overflow-hidden">
-                        <img src="img/2.jpeg" class="w-full h-full object-cover">
-                    </div>
-                    <div class="px-8">
-                        <p class="text-[10px] font-bold text-pink-300 uppercase tracking-widest">Competition 2026</p>
-                        <h4 class="font-aesthetic text-xl italic mt-1">Juara 2 Lomba Poster Digital</h4>
-                        <p class="text-xs text-gray-400 mt-2">Engineer Fest</p>
-                    </div>
+
+                <div class="stat">
+                    <strong id="total-experiences">—</strong>
+                    <span>Pengalaman Terdokumentasi</span>
                 </div>
+
             </div>
+
+        </header>
+
+
+        <!-- FILTER -->
+
+        <section>
+
+            <p class="eyebrow">
+                Jelajahi Koleksi
+            </p>
+
+            <input
+                id="search"
+                type="search"
+                class="search-input"
+                placeholder="Cari dokumentasi atau pengalaman..."
+                aria-label="Cari dokumentasi"
+            >
+
+            <div id="filters" class="filters"></div>
+
+            <p id="result-count"
+               class="result-count"
+               aria-live="polite">
+
+                Memuat dokumentasi...
+
+            </p>
+
+            <div id="gallery-grid"
+                 class="gallery-grid">
+
+                <div class="empty">
+                    Sedang mengambil dokumentasi...
+                </div>
+
+            </div>
+
         </section>
 
     </main>
 
-    <footer class="py-20 text-center border-t border-gray-100">
-        <p class="font-aesthetic italic text-2xl mb-4">Ludvie Pradya P.S.</p>
-        <p class="text-[10px] uppercase tracking-[0.5em] text-gray-400">Informatics Engineering &bull; 2026</p>
+
+    <!-- LIGHTBOX -->
+
+    <dialog
+        id="lightbox"
+        class="lightbox"
+        aria-label="Pratinjau dokumentasi">
+
+        <div class="lightbox-toolbar">
+
+            <span id="lightbox-counter"></span>
+
+            <div class="lightbox-actions">
+
+                <button
+                    id="zoom-button"
+                    type="button"
+                    class="lightbox-button">
+
+                    Perbesar +
+
+                </button>
+
+                <button
+                    id="close-button"
+                    type="button"
+                    class="lightbox-button">
+
+                    Tutup ✕
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            id="lightbox-stage"
+            class="lightbox-stage">
+        </div>
+
+        <p
+            id="lightbox-caption"
+            class="lightbox-caption">
+        </p>
+
+        <div class="lightbox-navigation">
+
+            <button
+                id="previous-button"
+                type="button"
+                class="lightbox-button">
+
+                Sebelumnya
+
+            </button>
+
+            <button
+                id="next-button"
+                type="button"
+                class="lightbox-button">
+
+                Berikutnya
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>
+            Terus Belajar, Berkarya, dan Bertumbuh.
+        </h2>
+
+        <p>LUDVIE PRADYA P.S. © 2026</p>
+
+        <a href="index.html">
+            ← Kembali ke Beranda
+        </a>
+
+        <a href="experience.html">
+            Jelajahi Pengalaman →
+        </a>
+
     </footer>
 
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
 
-        // Simple reveal animation
-        gsap.utils.toArray("section").forEach(section => {
-            gsap.from(section, {
-                scrollTrigger: {
-                    trigger: section,
-                    start: "top 80%",
-                },
-                opacity: 0,
-                y: 30,
-                duration: 1,
-                ease: "power2.out"
-            });
+    <script type="module">
+
+        const $ = id => document.getElementById(id);
+
+        let supabase;
+        let bucket;
+
+        let documents = [];
+        let activeCategory = "all";
+        let searchQuery = "";
+
+        let currentFiles = [];
+        let currentIndex = 0;
+        let lightboxRequest = 0;
+
+        let loading = false;
+
+        const categories = {
+
+            photo: "Foto Kegiatan",
+
+            certificate: "Sertifikat",
+
+            poster: "Poster",
+
+            design: "Desain & Ilustrasi",
+
+            other: "Dokumentasi Lainnya"
+
+        };
+
+
+        // PEMBUAT ELEMEN
+
+        function element(tag, className, text) {
+
+            const node = document.createElement(tag);
+
+            if (className) {
+                node.className = className;
+            }
+
+            if (text !== undefined) {
+                node.textContent = text;
+            }
+
+            return node;
+
+        }
+
+
+        function isPDF(item) {
+
+            return /\.pdf$/i.test(
+                item.storage_path || ""
+            );
+
+        }
+
+
+        // TAUTAN DOKUMENTASI SUPABASE
+
+        async function getURL(item) {
+
+            const { data, error } = await supabase
+
+                .storage
+
+                .from(bucket)
+
+                .createSignedUrl(
+                    item.storage_path,
+                    600
+                );
+
+            if (error) throw error;
+
+            if (!data?.signedUrl) {
+
+                throw new Error(
+                    "Tautan dokumentasi tidak tersedia."
+                );
+
+            }
+
+            return data.signedUrl;
+
+        }
+
+
+        // LIGHTBOX
+
+        async function renderLightbox() {
+
+            const item = currentFiles[currentIndex];
+
+            if (!item) return;
+
+            const request = ++lightboxRequest;
+
+            const stage = $("lightbox-stage");
+
+            stage.classList.remove("zoomed");
+
+            stage.replaceChildren(
+                element("p", "", "Memuat dokumentasi...")
+            );
+
+            $("zoom-button").textContent = "Perbesar +";
+
+            $("zoom-button").disabled = isPDF(item);
+
+            $("lightbox-counter").textContent =
+                `${currentIndex + 1} / ${currentFiles.length}`;
+
+            $("lightbox-caption").textContent = [
+
+                item.title,
+
+                item.experienceTitle,
+
+                item.description
+
+            ].filter(Boolean).join(" — ");
+
+            $("previous-button").hidden =
+                currentFiles.length <= 1;
+
+            $("next-button").hidden =
+                currentFiles.length <= 1;
+
+
+            try {
+
+                const url = await getURL(item);
+
+                if (request !== lightboxRequest) return;
+
+                stage.replaceChildren();
+
+                if (isPDF(item)) {
+
+                    const link = element(
+                        "a",
+                        "lightbox-button",
+                        "Buka Dokumen PDF ↗"
+                    );
+
+                    link.href = url;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    stage.appendChild(link);
+
+                } else {
+
+                    const img = element("img");
+
+                    img.alt =
+                        item.alt_text ||
+                        item.title ||
+                        "Dokumentasi";
+
+                    img.addEventListener("error", () => {
+
+                        if (request === lightboxRequest) {
+
+                            stage.replaceChildren(
+                                element(
+                                    "p",
+                                    "",
+                                    "Gambar tidak dapat dimuat."
+                                )
+                            );
+
+                        }
+
+                    }, { once: true });
+
+                    img.src = url;
+
+                    stage.appendChild(img);
+
+                }
+
+            } catch (error) {
+
+                if (request !== lightboxRequest) return;
+
+                stage.replaceChildren(
+                    element(
+                        "p",
+                        "",
+                        "Dokumentasi gagal dimuat."
+                    )
+                );
+
+            }
+
+        }
+
+
+        function openLightbox(files, index) {
+
+            currentFiles = files;
+
+            currentIndex = index;
+
+            if (!$("lightbox").open) {
+
+                $("lightbox").showModal();
+
+            }
+
+            renderLightbox();
+
+        }
+
+
+        function moveLightbox(direction) {
+
+            if (!currentFiles.length) return;
+
+            currentIndex = (
+
+                currentIndex +
+                direction +
+                currentFiles.length
+
+            ) % currentFiles.length;
+
+            renderLightbox();
+
+        }
+
+
+        $("close-button").addEventListener(
+            "click",
+            () => $("lightbox").close()
+        );
+
+
+        $("lightbox").addEventListener("close", () => {
+
+            lightboxRequest++;
+
+            $("lightbox-stage").replaceChildren();
+
         });
+
+
+        $("previous-button").addEventListener(
+            "click",
+            () => moveLightbox(-1)
+        );
+
+
+        $("next-button").addEventListener(
+            "click",
+            () => moveLightbox(1)
+        );
+
+
+        $("zoom-button").addEventListener("click", () => {
+
+            const zoomed = $("lightbox-stage")
+
+                .classList.toggle("zoomed");
+
+            $("zoom-button").textContent = zoomed
+
+                ? "Perkecil −"
+
+                : "Perbesar +";
+
+        });
+
+
+        $("lightbox").addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "ArrowLeft") {
+
+                    event.preventDefault();
+
+                    moveLightbox(-1);
+
+                }
+
+                if (event.key === "ArrowRight") {
+
+                    event.preventDefault();
+
+                    moveLightbox(1);
+
+                }
+
+            }
+        );
+
+
+        // MEMBUAT KARTU GALERI
+
+        function createCard(item, files, index) {
+
+            const card = element(
+                "article",
+                "gallery-card"
+            );
+
+            const preview = element(
+                "button",
+                "preview"
+            );
+
+            preview.type = "button";
+
+            preview.setAttribute(
+                "aria-label",
+                "Lihat " + (item.title || "dokumentasi")
+            );
+
+            preview.appendChild(
+                element(
+                    "span",
+                    "placeholder",
+                    "Memuat dokumentasi..."
+                )
+            );
+
+            preview.addEventListener(
+                "click",
+                () => openLightbox(files, index)
+            );
+
+
+            async function loadPreview() {
+
+                if (isPDF(item)) {
+
+                    preview.replaceChildren(
+                        element(
+                            "span",
+                            "placeholder",
+                            "DOKUMEN PDF ↗"
+                        )
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    const url = await getURL(item);
+
+                    const img = element("img");
+
+                    img.alt =
+                        item.alt_text ||
+                        item.title ||
+                        "Dokumentasi";
+
+                    img.decoding = "async";
+
+                    img.addEventListener("error", () => {
+
+                        preview.replaceChildren(
+                            element(
+                                "span",
+                                "placeholder",
+                                "Pratinjau tidak tersedia."
+                            )
+                        );
+
+                    }, { once: true });
+
+                    img.src = url;
+
+                    preview.replaceChildren(img);
+
+                } catch (error) {
+
+                    preview.replaceChildren(
+                        element(
+                            "span",
+                            "placeholder",
+                            "Klik untuk membuka dokumentasi."
+                        )
+                    );
+
+                }
+
+            }
+
+
+            const content = element(
+                "div",
+                "card-content"
+            );
+
+            content.append(
+
+                element(
+                    "p",
+                    "card-category",
+                    categories[item.category] ||
+                    "Dokumentasi"
+                ),
+
+                element(
+                    "h3",
+                    "card-title",
+                    item.title || "Dokumentasi"
+                ),
+
+                element(
+                    "p",
+                    "card-experience",
+                    item.experienceTitle
+                )
+
+            );
+
+
+            if (item.description) {
+
+                content.appendChild(
+                    element(
+                        "p",
+                        "card-description",
+                        item.description
+                    )
+                );
+
+            }
+
+
+            card.append(preview, content);
+
+
+            // Muat gambar ketika mendekati layar.
+
+            if ("IntersectionObserver" in window) {
+
+                previewObserver.observe(card);
+
+                previewLoaders.set(
+                    card,
+                    loadPreview
+                );
+
+            } else {
+
+                loadPreview();
+
+            }
+
+            return card;
+
+        }
+
+
+        // LAZY LOADING
+
+        const previewLoaders = new WeakMap();
+
+        const previewObserver =
+
+            "IntersectionObserver" in window
+
+            ? new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) return;
+
+                    previewObserver.unobserve(
+                        entry.target
+                    );
+
+                    previewLoaders.get(
+                        entry.target
+                    )?.();
+
+                });
+
+            }, { rootMargin: "250px" })
+
+            : null;
+
+
+        // FILTER KATEGORI
+
+        function renderFilters() {
+
+            const container = $("filters");
+
+            container.replaceChildren();
+
+            const options = {
+
+                all: "Semua Dokumentasi",
+
+                ...categories
+
+            };
+
+            Object.entries(options).forEach(
+                ([value, label]) => {
+
+                    const button = element(
+                        "button",
+                        "filter-button",
+                        label
+                    );
+
+                    button.type = "button";
+
+                    button.dataset.category = value;
+
+                    button.classList.toggle(
+                        "active",
+                        activeCategory === value
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(activeCategory === value)
+                    );
+
+                    button.addEventListener(
+                        "click",
+                        () => {
+
+                            activeCategory = value;
+
+                            renderFilters();
+
+                            renderGallery();
+
+                            [...container.children]
+                                .find(node =>
+                                    node.dataset.category === value
+                                )?.focus();
+
+                        }
+                    );
+
+                    container.appendChild(button);
+
+                }
+            );
+
+        }
+
+
+        // TAMPILKAN GALERI
+
+        function renderGallery() {
+
+            const grid = $("gallery-grid");
+
+            previewObserver?.disconnect();
+
+            grid.replaceChildren();
+
+
+            const filtered = documents.filter(item => {
+
+                const categoryMatch =
+
+                    activeCategory === "all" ||
+
+                    item.category === activeCategory;
+
+
+                const searchable = [
+
+                    item.title,
+
+                    item.description,
+
+                    item.experienceTitle,
+
+                    categories[item.category]
+
+                ].join(" ").toLowerCase();
+
+
+                return categoryMatch &&
+                    searchable.includes(searchQuery);
+
+            });
+
+
+            $("result-count").textContent =
+
+                `${filtered.length} dari ${documents.length} dokumentasi`;
+
+
+            if (!filtered.length) {
+
+                grid.appendChild(
+                    element(
+                        "div",
+                        "empty",
+                        documents.length
+
+                            ? "Dokumentasi tidak ditemukan."
+
+                            : "Belum ada dokumentasi yang dipublikasikan."
+                    )
+                );
+
+                return;
+
+            }
+
+
+            filtered.forEach((item, index) => {
+
+                grid.appendChild(
+                    createCard(
+                        item,
+                        filtered,
+                        index
+                    )
+                );
+
+            });
+
+        }
+
+
+        $("search").addEventListener(
+            "input",
+            event => {
+
+                searchQuery = event.target.value
+
+                    .trim()
+
+                    .toLowerCase();
+
+                renderGallery();
+
+            }
+        );
+
+
+        // AMBIL SELURUH DOKUMENTASI
+
+        async function loadGallery() {
+
+            const { data, error } = await supabase
+
+                .from("experiences")
+
+                .select(`
+                    id,
+                    title,
+                    experience_documentation(*)
+                `)
+
+                .eq("is_published", true);
+
+
+            if (error) throw error;
+
+
+            documents = (data || []).flatMap(item =>
+
+                (item.experience_documentation || []).map(
+                    doc => ({
+
+                        ...doc,
+
+                        experienceTitle: item.title,
+
+                        experienceId: item.id
+
+                    })
+                )
+
+            );
+
+
+            documents.sort((a, b) =>
+
+                new Date(b.created_at) -
+                new Date(a.created_at)
+
+            );
+
+
+            $("total-docs").textContent =
+
+                String(documents.length)
+                    .padStart(2, "0");
+
+
+            $("total-experiences").textContent =
+
+                String(
+
+                    new Set(
+                        documents.map(
+                            item => item.experienceId
+                        )
+                    ).size
+
+                ).padStart(2, "0");
+
+
+            renderFilters();
+
+            renderGallery();
+
+        }
+
+
+        // INISIALISASI
+
+        async function initialize() {
+
+            if (loading) return;
+
+            loading = true;
+
+            $("search").disabled = true;
+
+            try {
+
+                const config = await import(
+                    "./js/supabase-config.js"
+                );
+
+                supabase = config.supabase;
+
+                bucket = config.STORAGE_BUCKET;
+
+                await loadGallery();
+
+                $("search").disabled = false;
+
+            } catch (error) {
+
+                $("result-count").textContent =
+                    "Galeri gagal dimuat.";
+
+                const errorBox = element(
+                    "div",
+                    "empty"
+                );
+
+                errorBox.append(
+
+                    element(
+                        "p",
+                        "",
+                        "Dokumentasi belum dapat dimuat."
+                    ),
+
+                    element(
+                        "p",
+                        "",
+                        error.message || String(error)
+                    )
+
+                );
+
+                const retry = element(
+                    "button",
+                    "filter-button",
+                    "Coba Lagi"
+                );
+
+                retry.type = "button";
+
+                retry.addEventListener(
+                    "click",
+                    initialize
+                );
+
+                errorBox.appendChild(retry);
+
+                $("gallery-grid")
+                    .replaceChildren(errorBox);
+
+            } finally {
+
+                loading = false;
+
+            }
+
+        }
+
+        initialize();
+
     </script>
+
 </body>
 </html>
